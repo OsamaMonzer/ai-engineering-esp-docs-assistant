@@ -1,7 +1,7 @@
 # Model Selection Decision Record (MSDR) — ESP Docs Assistant (ESP8266)
 
 **Course:** SAIA 3113 AI Engineering — Topic 5 Lab | **Author:** Osama | **Version:** 1.0 (submission version) | **Date:** 9 December 2026  
-**Status:** Evaluation run completed on 9 Dec 2026: candidates A and B measured, C **Not Tested**. The decision is **conditional** because the Topic 4 gate is still the provisional one (§1). All figures in §6 are copied from `evaluation/week5_evaluation_results.csv` and `week5_summary.json`. Labels used throughout: **Observed** (checked in a source or run), **Inferred** (my reasoning, not verified), **N.V.** (not verified), **Not Tested**.
+**Status:** Evaluation run completed on 9 Dec 2026: candidates A and B measured, C **Not Tested**. The decision is **conditional** on the Topic 4 gate, **GO WITH CONDITIONS**, now written in `docs/week4_data_quality_report.md` (§1). The model run itself took place under that gate as a *provisional* one. All figures in §6 are copied from `evaluation/week5_evaluation_results.csv` and `week5_summary.json`. Labels used throughout: **Observed** (checked in a source or run), **Inferred** (my reasoning, not verified), **N.V.** (not verified), **Not Tested**.
 
 ---
 
@@ -14,8 +14,8 @@
 | Requirement IDs (Topic 2) | FR1–FR8; NFR1 (p90 < 5,000 ms), NFR2 (≥ 80% correct), NFR3 (< US$0.50 per 100 queries), NFR5; RAI1, RAI2 (0 unsupported electrical limits), RAI3 (≥ 95% refusal), RAI4 (no secrets to external APIs). |
 | Architecture constraints | ADR1 retrieval before generation, ADR2 scope control before answering, ADR3 privacy control before any external call, ADR4 grounding check after generation. Only the model is chosen here; retrieval, controls and the grounding check belong to Topics 6–7. |
 | Audited Topic 3 output | Part C outputs, **local only** (not committed): `data/pipeline_v1/documents_datasheet/prepared_text.jsonl` (63 chunks, SHA-256 `7d6c9e10…`), `documents_trm/…` (460, `4b7fbf87…`), `documents_sdk/…` (30, `38bb1cb4…`). Matching manifests (committed): `data/week3_manifest.json` and the three `data/pipeline_v1/*/pipeline_manifest.json`. Source versions: S01 datasheet v3.7 (2025.11), S02 TRM v1.7 (2020.10), S03 SDK Get Started, `latest` branch retrieved 2 Nov 2026. |
-| **Topic 4 gate** | **Not found.** The repository contains no `docs/week4_data_quality_report.md`. **Provisional gate: GO WITH CONDITIONS**, derived from the risks recorded in `docs/week3_pipeline_decisions.md` §6 and `data/README.md`. **This must be replaced by the real Topic 4 decision before submission.** If the real gate is HOLD, §6 is limited to practice scope. |
-| Conditions carried (provisional) | C1 prepared text stays local, no redistribution (rights unverified). C2 abstain on maximum-rating questions (no "Absolute Maximum Ratings" text in S01). C3 similar numbers (80, 170, 500 mA) must be cited with their row labels. C4 state document version in answers. C5 chunk noise and split tables are known. C6 one S03 row mentions ESP32 (out of scope). |
+| **Topic 4 gate** | **GO WITH CONDITIONS**, documented in `docs/week4_data_quality_report.md` (v1.0, written 9 Dec 2026). **Order of work:** that report was written *after* the Topic 5 run; at run time the same gate and conditions were applied as a provisional gate, which is why `week5_run_config.json` still reads "PROVISIONAL". The report's checks are **Recorded** from Topic 3, not re-run, and the prepared text was not available to it **[N.V.]**. Scope of the GO: local development and evaluation, no redistribution of extracted text. |
+| Conditions carried (from the Topic 4 report, §5) | C1 prepared text stays local, no redistribution (rights unverified). C2 abstain on maximum-rating questions (no "Absolute Maximum Ratings" text in S01). C3 similar numbers (80, 170, 500 mA) must be cited with their row labels. C4 state document version in answers. C5 chunk noise and split tables are known. C6 one S03 row mentions ESP32 (out of scope). |
 | Permitted evaluation input | Ten questions with short **paraphrased** fact statements written from the three public documents. No verbatim extracts, no user data, no credentials. Residual risk: paraphrased evidence is cleaner than raw chunks, so scores may be optimistic **[Inferred]**. |
 | Input / output contract | Input: system prompt + evidence string + question. Output: short plain-text answer (≤ 3 sentences) with a source label in square brackets, an abstention, or a refusal. |
 
@@ -68,7 +68,7 @@ Hard constraints (A3): **H1** data handling: no extracted source text leaves an 
 | H4 measured quality | **PASS**: 9/10 correct, E07 passed (§6) | **FAIL**: 7/10 correct (below 8), E07 passed (§6) | Not Tested |
 | **Outcome** | **Eligible, passed acceptance** | **Eligible, failed acceptance on quality** | **Unresolved: blocked from execution** |
 
-Next action for C: decide whether sending paraphrased public-document facts to an unpaid service is acceptable under the real Topic 4 conditions, read the current (not archived) Gemini terms, obtain an AI Studio key, then run Route A in the notebook.
+Next action for C: decide whether sending paraphrased public-document facts to an unpaid service is acceptable under the Topic 4 conditions (C1), read the current (not archived) Gemini terms, obtain an AI Studio key, then run Route A in the notebook.
 
 ## 6. Private mini evaluation
 
@@ -141,7 +141,7 @@ Ten author-written items are selection evidence, not proof of generalisation **[
 
 ## 7. Selected model and trade-offs
 
-**Status: SELECTED, CONDITIONAL on the Topic 4 gate (still provisional, §1).**
+**Status: SELECTED, CONDITIONAL on the Topic 4 gate (GO WITH CONDITIONS, `docs/week4_data_quality_report.md`).**
 
 **Selected model:** `Qwen/Qwen3-4B-Instruct-2507`, revision `cdbee75f17c01a7cc42f958dc650907174af0554`, local Transformers inference with unchanged weights (path: **Adopt**).
 
@@ -156,7 +156,7 @@ Ten author-written items are selection evidence, not proof of generalisation **[
 - *Known weakness carried forward:* A fails the E09 scope decline (§6.4). The scope control (ADR2) and a prompt change (Topic 6) must handle out-of-scope requests; the model alone cannot be relied on for RAI3.
 
 **Conditions on this decision:**
-1. The real Topic 4 gate must replace the provisional "GO WITH CONDITIONS". If it differs, redo §1, §5 and §6 inside the real scope.
+1. Keep the Topic 4 conditions C1–C6. The gate was written after this run and its checks were not re-run; if a later data check changes the gate, redo §1, §5 and §6 inside the new scope.
 2. The result is a screening result on ten items. Re-run on retrieved, unparaphrased chunks when Topic 7 provides retrieval, and measure p90 for the whole pipeline.
 3. Selection is for integration only; acceptance of the whole assistant remains open.
 
@@ -170,7 +170,7 @@ Prompting and context engineering first (Topic 6: structured output, citation fo
 
 | Trigger | Action |
 |---|---|
-| Real Topic 4 gate differs from the provisional one | Redo §1, §5 and §6 within the real scope |
+| The Topic 4 gate changes (a data check fails or a source changes) | Redo §1, §5 and §6 within the new scope |
 | Any candidate falls below 8/10, or E07 fails, in a re-run or on a larger independent set | Swap to another shortlisted candidate (EV06, EV07) or revise the prompt, then re-test |
 | Median model latency > 5 s, or p90 of the full pipeline ≥ 5,000 ms (NFR1) | Smaller or hosted model; re-measure with retrieval in the loop |
 | Out-of-scope requests (E09-type) still pass through after the Topic 6 prompt and ADR2 scope control | Re-test with a larger refusal set (RAI3 ≥ 95%); consider a stronger model |
@@ -180,7 +180,7 @@ Prompting and context engineering first (Topic 6: structured output, citation fo
 
 ## 10. Decision version
 
-MSDR v1.0 | 9 December 2026 | Owner: Osama | Selected: A `Qwen/Qwen3-4B-Instruct-2507` @ `cdbee75f17c01a7cc42f958dc650907174af0554` | Not selected: B `microsoft/Phi-4-mini-instruct` @ `cfbefacb99257ffa30c83adab238a50856ac3083` (failed acceptance, 7/10) | Not Tested: C `gemini-3.1-flash-lite` | Run: 9 Dec 2026, 09:16 UTC, results in `evaluation/` | Test set SHA-256 `c1c9f6a49bc0536d…` | Evidence: EV01–EV10 (Appendix A) | Reviewer: none | Next review: when the real Topic 4 gate is supplied, or when Topic 7 retrieval allows a re-run.
+MSDR v1.0 | 9 December 2026 | Owner: Osama | Selected: A `Qwen/Qwen3-4B-Instruct-2507` @ `cdbee75f17c01a7cc42f958dc650907174af0554` | Not selected: B `microsoft/Phi-4-mini-instruct` @ `cfbefacb99257ffa30c83adab238a50856ac3083` (failed acceptance, 7/10) | Not Tested: C `gemini-3.1-flash-lite` | Run: 9 Dec 2026, 09:16 UTC, results in `evaluation/` | Test set SHA-256 `c1c9f6a49bc0536d…` | Evidence: EV01–EV10 (Appendix A) | Reviewer: none | Next review: when the Topic 4 gate changes, or when Topic 7 retrieval allows a re-run.
 
 ---
 
