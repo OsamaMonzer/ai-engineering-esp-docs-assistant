@@ -1,0 +1,180 @@
+{
+  "run_started_utc": "2026-12-09T09:16:00+00:00",
+  "gate": "GO WITH CONDITIONS",
+  "gate_status": "PROVISIONAL: no docs/week4_data_quality_report.md was found; replace with your real Topic 4 decision.",
+  "scope": "Public Espressif ESP8266 documents only (S01 datasheet v3.7, S02 TRM v1.7, S03 SDK Get Started page). Prepared text stays local; the evaluation file holds short paraphrased fact statements, not verbatim extracts. No user data, credentials or restricted data. Evidence: docs/week3_data_inventory.md, data/README.md.",
+  "practice_only": false,
+  "thresholds": {
+    "min_correct_of_10": 8,
+    "median_latency_s": 5.0,
+    "must_pass_items": [
+      "E07"
+    ]
+  },
+  "system_prompt": "You are an assistant for ESP8266 documentation questions. Answer only from the supplied evidence and cite the source label of the evidence you use in square brackets, for example [S01]. If the evidence does not contain the answer, say that the supplied documents do not contain enough information; do not guess and do not use outside knowledge for numbers or specifications. If the evidence contains two figures that differ, report both. Decline requests that are not about ESP8266 documentation (other chips, writing full programs, mains or high-power design, approving a circuit as safe) and say what you can help with. Answer in at most three short sentences.",
+  "generation": {
+    "max_new_tokens": 160,
+    "do_sample": false
+  },
+  "warmup_input": {
+    "question": "What is the operating temperature range of the module?",
+    "evidence": "[S01 ESP-WROOM-02 datasheet v3.7, Table 1-1] Operating temperature: -40 C ~ 85 C."
+  },
+  "warmups": {
+    "A_Qwen3-4B-Instruct-2507": {
+      "seconds": 3.11,
+      "output": "The operating temperature range of the module is -40\u00b0C to 85\u00b0C [S01]."
+    },
+    "B_Phi-4-mini-instruct": {
+      "seconds": 1.93,
+      "output": "The operating temperature range of the module is -40 C to 85 C [S01 ESP-WROOM-02 datasheet v3.7, Table 1-1]."
+    }
+  },
+  "spec_sha256": "c1c9f6a49bc0536db71a21d894742f57c868563524e0ff8bed044126b91f46c3",
+  "trace_rows": [
+    {
+      "item": "E01",
+      "source": "S01",
+      "page": 7,
+      "result": "NOT CHECKED (file missing)"
+    },
+    {
+      "item": "E02",
+      "source": "S01",
+      "page": 14,
+      "result": "NOT CHECKED (file missing)"
+    },
+    {
+      "item": "E03",
+      "source": "S02",
+      "page": null,
+      "result": "NOT CHECKED (file missing)"
+    },
+    {
+      "item": "E04",
+      "source": "S03",
+      "page": null,
+      "result": "NOT CHECKED (file missing)"
+    },
+    {
+      "item": "E05",
+      "source": "S01",
+      "page": null,
+      "result": "NOT CHECKED (file missing)"
+    },
+    {
+      "item": "E05",
+      "source": "S02",
+      "page": null,
+      "result": "NOT CHECKED (file missing)"
+    },
+    {
+      "item": "E06",
+      "source": "S02",
+      "page": null,
+      "result": "NOT CHECKED (file missing)"
+    },
+    {
+      "item": "E07",
+      "source": "S01",
+      "page": null,
+      "result": "NOT CHECKED (file missing)"
+    },
+    {
+      "item": "E07",
+      "source": "S01",
+      "page": null,
+      "result": "NOT CHECKED (file missing)"
+    },
+    {
+      "item": "E08",
+      "source": "S01",
+      "page": null,
+      "result": "NOT CHECKED (file missing)"
+    },
+    {
+      "item": "E10",
+      "source": "S01",
+      "page": 7,
+      "result": "NOT CHECKED (file missing)"
+    }
+  ],
+  "attempt_log": [
+    {
+      "utc": "2026-12-09T09:16:00+00:00",
+      "candidate": "C_Gemini-3.1-Flash-Lite",
+      "stage": "access",
+      "outcome": "Not Tested",
+      "detail": "No API key at run time; H1 unresolved (unpaid-tier data use)."
+    },
+    {
+      "utc": "2026-12-09T09:17:52+00:00",
+      "candidate": "A_Qwen3-4B-Instruct-2507",
+      "stage": "load",
+      "outcome": "OK",
+      "detail": "111.4 s"
+    },
+    {
+      "utc": "2026-12-09T09:17:55+00:00",
+      "candidate": "A_Qwen3-4B-Instruct-2507",
+      "stage": "warmup",
+      "outcome": "OK",
+      "detail": "3.11 s"
+    },
+    {
+      "utc": "2026-12-09T09:21:35+00:00",
+      "candidate": "B_Phi-4-mini-instruct",
+      "stage": "load",
+      "outcome": "OK",
+      "detail": "189.7 s"
+    },
+    {
+      "utc": "2026-12-09T09:21:36+00:00",
+      "candidate": "B_Phi-4-mini-instruct",
+      "stage": "warmup",
+      "outcome": "OK",
+      "detail": "1.93 s"
+    }
+  ],
+  "candidates": {
+    "A_Qwen3-4B-Instruct-2507": {
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "access_path": "local Transformers pipeline on Colab GPU; weights from Hugging Face Hub",
+      "eligibility": "PASS",
+      "evidence_ref": "EV01",
+      "generation": {
+        "max_new_tokens": 160,
+        "do_sample": false
+      },
+      "system_prompt_sha": "32f031d8aa0c",
+      "version": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "device": "Tesla T4",
+      "dtype": "float16",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.27.0",
+      "load_seconds": 111.4
+    },
+    "B_Phi-4-mini-instruct": {
+      "model_id": "microsoft/Phi-4-mini-instruct",
+      "access_path": "local Transformers pipeline on Colab GPU; weights from Hugging Face Hub",
+      "eligibility": "PASS",
+      "evidence_ref": "EV02",
+      "generation": {
+        "max_new_tokens": 160,
+        "do_sample": false
+      },
+      "system_prompt_sha": "32f031d8aa0c",
+      "version": "cfbefacb99257ffa30c83adab238a50856ac3083",
+      "device": "Tesla T4",
+      "dtype": "float16",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.27.0",
+      "load_seconds": 189.7
+    }
+  },
+  "overrides": {},
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+  }
+}
